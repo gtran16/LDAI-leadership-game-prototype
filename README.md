@@ -5,7 +5,7 @@ A decision game for first-time managers. You play Cleo, a new support manager at
 **Play:** https://gtran16.github.io/LDAI-leadership-game-prototype/
 
 ## For testers
-- **Time:** about 45 to 60 minutes. Play on a laptop or desktop; the phone layout works but isn't polished yet.
+- **Time:** about 50 to 75 minutes. Play on a laptop or desktop; the phone layout works but isn't polished yet.
 - **What you'll do:**
   1. Answer a short benchmark scenario.
   2. Play six decisions: first you pick, then you write more yourself.
