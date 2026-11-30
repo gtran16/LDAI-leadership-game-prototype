@@ -72,30 +72,22 @@
       "company_priorities": [
         {
           "priority": "Win and launch hospital networks as customers",
-          "lands_on_team": "Set up and staff a dedicated support lane for Northfield Health, a new customer with 40 clinics, before its launch in month 4, and keep its first-reply time under 1 hour."
+          "what_it_means_for_the_team": "Set up and staff a dedicated support group for Northfield Health, a new customer with 40 clinics, before its launch, and keep its first-reply time under 1 hour."
         },
         {
           "priority": "Move every customer-facing team onto one new help desk system",
-          "lands_on_team": "Move the team's 300 saved replies, routing rules and weekly reports into the new help desk by month 8 without letting reply times slip."
+          "what_it_means_for_the_team": "Move the team's 300 saved replies, routing rules and weekly reports into the new help desk without letting reply times slip."
         }
       ],
       "constraint": {
         "type": "headcount",
         "detail": "Headcount is frozen at 6 for the first year; no new hires or contractors, even as ticket volume grows about 25 percent."
-      },
-      "outside_event": {
-        "event": "A new state rule takes effect requiring clinics to send appointment reminder texts with a plain-language way to opt out; clinics will call support asking how to change their reminder settings.",
-        "month": 10
-      },
-      "year_two_scope_growth": {
-        "month": 12,
-        "detail": "Front-desk training calls for newly signed clinics move from Customer Success to Cleo's team permanently, about 15 one-hour calls a week."
       }
     },
     "watching": {
-      "boss": "That the Northfield launch goes smoothly, first-reply time stays under 2 hours, the help desk move lands on time, and they never hear about a problem from someone other than Cleo first.",
+      "boss": "That the Northfield launch goes smoothly, first-reply time stays under 2 hours, the help desk move happens on time, and they never hear about a problem from someone other than Cleo first.",
       "team": "Whether Cleo still treats them as people rather than a queue, whether the workload is split fairly, and whether anyone has a real path to grow on this team.",
-      "peer": "That Northfield renews in month 24 and that their biggest customers never wait on support or hear 'we can't' from Cleo's team."
+      "peer": "That Northfield renews and that their biggest customers never wait on support or hear 'we can't' from Cleo's team."
     }
   }
 }
