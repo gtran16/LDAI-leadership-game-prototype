@@ -2,10 +2,27 @@
 
 A factual record of how the game was built: what AI produced, what the designer decided and changed, and what was checked. It's raw material for the proposal's AI-use section, not submission text.
 
-## Before Nov 27: claude.ai (canvas artifacts)
-- **V1 to V3:** built as claude.ai artifacts with Claude. V3 had ten decisions plus separate Skills, Learn and Practice pages.
-- **V4 (Nov 16–21):** cut the game to five decisions with fading support, a help drawer and a before/after quick check. A batch of prompt changes was drafted and held for designer review.
-- **Playtests:** the earlier rounds and their notes live in the course project folder.
+## Before Nov 27: claude.ai (Claude Opus 5.5 and Sonnet 5.5)
+
+Assembled Nov 30 in Claude chat from the Project Kit tracker, the Nov 19 change log, the V4 prompt batch review, the Claude Code handoff and the Nov 16–21 build chats.
+
+**Open checks:**
+1. V1 = sketch and V2 = first live game is inferred from the change log calling the Nov 19 run log "V2".
+2. Nothing is on record for Nov 22–26.
+3. The model behind the artifact's built-in AI is not recorded.
+
+| Dates and version | What AI produced | What Giselle decided or changed | How it was checked |
+|---|---|---|---|
+| Nov 16, planning | A Project Kit tracker: phases, on-pace times, reading tiers, a rubric map. A first APA reference list. | Set the hours from her calendar, the checkbox format, the reading tiers and a close-out at the end of each session. | Citations checked against the uploaded PDFs; anything not confirmed went on a to-verify list. |
+| Nov 16, concept | Proposed skill clusters, meters and levels. Compiled practitioner sources: SBI, GROW, Leadership Pipeline, Katz, Competing Values Framework. | Set one outcome: articulating tradeoffs. Turned down labeling the player's leadership style and win/lose scoring. Made meters depend on context. Kept options as approaches to discuss. Added a seventh skill, Systems and leverage, from her own leadership notes. Named a designer review step before release. | A good-cop/bad-cop review of the design, which led to scoping cuts. Sources labeled as practitioner frameworks, separate from research. |
+| Nov 16–17, V1 sketch | Clickable sketch screens: decision flow, skill cards, practice launcher, How to play, How it's made. | Set the structure. Asked for a UX rebuild, then a game-style look. | Design reference only. Not clicked through at first. |
+| Nov 17, prompts and captured runs | Six prompts: planner, decision writer, judge, narrator, practice judge, round debrief. The Tidewell world. Decisions 1, 7 and 12 generated, judged and narrated twice; one full practice round (runs 1–26). | Redlined every prompt. Adopted Tidewell. Decided practice uses each sub-skill's own fields, because the tradeoff frame pulled feedback away from the skill being practiced (runs 20–24). | Reviewed the captured runs. Prompts tested in isolation through subagents to catch drift in field names. |
+| Nov 17–18, prompt review | Revised judge and practice prompts. | Caught the judge marking players down for questions they hadn't been asked, holding written plans to a higher bar than picked options, and building practice scenarios that couldn't be won. Set the standing rule: every prompt and every prompt change is shown to her word for word before it goes live. Set name exclusions for generated casts. | Each fix re-run before it was adopted. |
+| Nov 18, V2 live game | A live practice round and a live 15-decision game in the canvas: the scenario builder split into two calls (P2a, P2b) to cut wait times, meter limits in code, the next decision prefetched, a story intro, a readiness review prompt (P7). | Approved all 15 Tidewell decision patterns. Chose spend and restore, so no player can keep every meter high. Removed promise tracking, because promises fell due between scenes, where the player couldn't act. Played all 15 decisions live. | Headless play-through with stubbed AI replies. A function named `top` froze the game in real browsers while passing the headless test. Found in live play and fixed, then added as a standing name check. |
+| Nov 18 late, tuning | Changes from Giselle's first live run: 10 decisions in chapters of 3, 3 and 4; pick-or-write in chapter 2; shorter scenes; meter fixes. | Cut 15 decisions to 10, because 15 was too much reading and mostly repeated itself. Made the middle chapter mix-and-match, so players control how fast the support fades. | Headless play-through of all 10 decisions with stubs. |
+| Nov 19–20, V3 full app and playtest 1 | Merged the game, practice round and pages into one page. Built a Playwright smoke test. Turned her playtest notes into a change log (sections A–F). Audited the judge and narrator against her run log and found places where the story and the meters disagreed. | Wrote the playtest notes. Renamed characters and made all five they/them. Renamed "Readiness review" to "Readiness check-in" as more honest. Approved the prompt batch. Signed off the Level 2 content for four skills; the rest was tagged "Needs review". | Smoke test 28/28. Every prompt change reviewed word for word before going live. |
+| Nov 20, evaluation | A before-and-after quick check scored by a new prompt (P8), and a trade-off trail showing only answers the player wrote. | Decided evaluation lives inside the game, because evidence of learning was the proposal's weakest part, and a check built into the flow can't be skipped. Approved P8. | P8 reviewed before going live. Her spot-check of P8 against her own marks stayed open. |
+| Nov 20–21, V4 refocus | Cut to 5 decisions with fading support, a help drawer, sentence frames and a worked example from a different workplace. Practice and skills pages removed from the player path. A prompt batch drafted and held behind an approval switch. | Set "focus" as the theme from playtest 1. Held the prompt batch for review instead of letting it run. | Not live until approved. Approved and applied Nov 27 in Claude Code. |
 
 ## Nov 27: Claude Code (Claude Opus 5.5), one session
 
