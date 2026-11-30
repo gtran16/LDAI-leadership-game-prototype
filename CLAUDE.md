@@ -39,6 +39,7 @@ Read this before touching code. Updated Fri Nov 27, 2026, at release.
 | `index.html` | The whole game, one file, no build step. Shell (the `LG` object and the AI seam), the game (`GAME` closure), then the pages and the router. |
 | `worker/` | Cloudflare Worker. `src/index.js` holds the origin check, the KV daily cap (125), the tier-to-model map (default capped at 8192 tokens), thinking off and the workspace header. `wrangler.toml` holds the vars and the KV id. The secret `ANTHROPIC_API_KEY` lives in Cloudflare only. |
 | `tests/` | `unit.js` (pure logic via `GAME.__test`), `smoke.js` (a full game at 1280 and 375 px; also checks the 1:1 sheet fits one page and holds no game names), `qa.js` (failure modes, navigation, the Worker path, overflow), `a11y.js` (contrast, labels, headings, keyboard focus, reflow at 320 and 640 px, reduced motion), `screens.js`, `stub.js` (canned replies matched on each prompt's opening line). |
+| `prompts/` | Documentation only (added after the tag): each prompt verbatim with scope, inputs and output, plus `context/` (world seed, decision plan, pattern notes, fixed check text). `index.html` stays the source of truth. |
 | `docs/` | `system-diagrams.md` and `diagrams/` (SVG plus `make_diagrams.py`), `model-right-sizing.md`, `citations-to-verify.md`, `build-log.md`, `close-out.md`. |
 
 **Run:**
