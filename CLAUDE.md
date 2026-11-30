@@ -6,7 +6,7 @@ Read this before touching code. Updated Fri Nov 27, 2026, at release.
 
 **Released and frozen.** The class version is tagged `v1.0-class-submission` (V4.10). The class repo doesn't change after the tag; new work goes to the after-freeze list or a second repo.
 - **The project:** EDUC 565A final (Dr. Hyde), due **Thu Dec 3**. Only the written proposal is graded. The game is extra credit, demoed live to a small group.
-- **Who writes what:** Giselle writes the proposal and presentation herself. Nothing in this repo writes submission language.
+- **Who writes what:** Giselle writes the proposal and presentation themself. Nothing in this repo writes submission language.
 
 **Next for Giselle (no code):** write the proposal Wednesday; present and submit Thursday Dec 3. Demo screenshots come from `tests/out/slides/` (regenerate with `node tests/demo.js`; `tests/out/` is not committed).
 
@@ -80,7 +80,7 @@ It runs unit, smoke, QA, then the accessibility audit, all with canned AI replie
 ## Rules that don't bend
 1. **Prompt and content review gate.** Show Giselle every prompt change and every piece of new player-facing text word for word before it's used.
 2. **Fictional content only.** No employer materials, no real names. Never use Koa, Giselle or Wren in generated casts. Every scenario is set at a mid-sized software company.
-3. **No exposed API key** in any page, repo or commit. The key lives only as the Worker secret, and Giselle enters it herself (`npx wrangler secret put ANTHROPIC_API_KEY` in `worker/`).
+3. **No exposed API key** in any page, repo or commit. The key lives only as the Worker secret, and Giselle enters it themself (`npx wrangler secret put ANTHROPIC_API_KEY` in `worker/`).
 4. **Relative time only** in game text ("next week"), never dates.
 5. **Name check.** Never name a JS function or global `top`, `name`, `status`, `parent`, `self`, `close` or similar browser globals.
 6. **Models.** Pick the lightest model a call needs, and name an open-weight equivalent for later self-hosting.
@@ -111,4 +111,4 @@ It runs unit, smoke, QA, then the accessibility audit, all with canned AI replie
 - **After class:** delete the Worker or revoke the key.
 
 ## Logging
-Write the dated close-out in `docs/close-out.md` and the AI-use record in `docs/build-log.md`. Giselle carries them to her tracker.
+Write the dated close-out in `docs/close-out.md` and the AI-use record in `docs/build-log.md`. Giselle carries them to their tracker.
