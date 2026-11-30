@@ -25,7 +25,7 @@ A decision game for first-time managers. You play Cleo, a new support manager at
 | `worker/` | The Cloudflare Worker that relays AI calls. It answers only the game's page, caps calls per day, picks the model, and keeps the API key as a secret. |
 | `tests/` | `unit.js` (game logic), `smoke.js` (a full game at desktop and phone width with canned AI replies), `qa.js` (failure modes, navigation, the relay), `a11y.js` (contrast, labels, headings, keyboard focus, reflow, reduced motion), `screens.js` (screenshots of every screen). |
 | `prompts/` | A prompt library for documentation: every AI prompt, one file each, with its scope, inputs and output, plus the world seed, decision plan and pattern notes they're filled with. The game doesn't read these files. |
-| `docs/` | How it works (diagrams), the model choices, citations, the build log and the close-out. |
+| `docs/` | How it works (diagrams), the model choices, citations, the build log, the close-out, and `scaling.md` (what it would take to make the game replayable, extensible and customizable). |
 
 ## Running the tests
 

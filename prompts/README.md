@@ -39,6 +39,9 @@ The designer approves, word for word, before anything is used with players:
 
 The designer also reviews sample runs in the game's run log (Designer view → Run log), because AI output varies from game to game.
 
+## Scale
+For what it would take to make the game replayable, extensible and customizable, see [`docs/scaling.md`](../docs/scaling.md).
+
 ## Layout
 ```text
 prompts/

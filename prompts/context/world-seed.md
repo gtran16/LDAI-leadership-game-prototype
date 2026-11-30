@@ -135,6 +135,6 @@ You're Cleo, three months into managing the customer support team at Tidewell, a
 }
 ```
 
-**Review note (Nov 30):** `watching.boss` says "the help desk move lands on time". Shared rule 7 bans "land" in AI text. This is input, not output, so it may be fine, but it could prime the AI to use the word.
+**Review note (Nov 30):** `pressures` says the team must staff "a dedicated support lane" for Northfield. That is the likely source of "lane" in AI text, despite shared rule 6. `watching.boss` also says "the help desk move lands on time". Shared rule 7 bans "land" in AI text. This is input, not output, so it may be fine, but it could prime the AI to use the word.
 
 Extracted verbatim from `index.html` at tag `v1.0-class-submission`. `index.html` is the source of truth; this copy is documentation and is not read by the game.
