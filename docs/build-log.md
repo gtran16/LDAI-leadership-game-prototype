@@ -1,65 +1,45 @@
 # Build log
 
-A factual record of how the game was built: what AI produced, what the designer decided and changed, and what was checked. It's raw material for the proposal's AI-use section, not submission text.
+How The Leadership Game was built: what AI produced, what Giselle decided, and how it was checked. Raw material for the proposal's AI-use section, not submission text.
 
-## Before Nov 27: claude.ai (Claude Opus 5.5 and Sonnet 5.5)
+## Release summary
+- **Released:** Nov 27, 2026, tag `v1.0-class-submission` (V4.10). Play at https://gtran16.github.io/LDAI-leadership-game-prototype/
+- **The game:** six decisions with a 2-1-3 support fade, a self-check checklist, a readiness check-in, a benchmark before and after, and a 1:1 sheet for the player's manager.
+- **AI in the game:** 7 prompts, about 25 calls a game, about $0.55 a game. Claude Sonnet 5.5 runs five steps and Claude Haiku 5.5 runs the quick check.
+- **AI in the build:** Claude (Opus 5.5 and Sonnet 5.5) in claude.ai, Nov 16–21; Claude Code (Opus 5.5), Nov 27–30.
+- **Human in the loop:** Giselle approved every prompt and every piece of new player-facing text word for word before it went live (her rule since Nov 17–18).
+- **Checks at release:** 71 unit tests, a full game at two screen widths, 23 QA tests and an accessibility audit, all passing; one live game; 4 rounds of playtests.
+- **Still open:** a screen reader pass, testers with disabilities, two unverified citations (Covey, Reinertsen), and Giselle's spot-check of P8 marks.
 
-Assembled Nov 30 in Claude chat from the Project Kit tracker, the Nov 19 change log, the V4 prompt batch review, the Claude Code handoff and the Nov 16–21 build chats.
+## Build log by date
 
-**Open checks:**
-1. V1 = sketch and V2 = first live game is inferred from the change log calling the Nov 19 run log "V2".
+| Date · version · tool | What AI produced | What Giselle decided or changed | How it was checked |
+|---|---|---|---|
+| **Nov 16** · planning · claude.ai | A project tracker, a rubric map and a first APA reference list. | Set the hours, reading tiers and a close-out after each session. | Citations checked against the PDFs; the rest went on a to-verify list. |
+| **Nov 16** · concept | Skill clusters, meters and levels; practitioner sources (SBI, GROW, Leadership Pipeline, Katz, Competing Values). | One outcome: articulating tradeoffs. No style labels, no win/lose scoring. Added a seventh skill from her own notes. | A good-cop/bad-cop review led to scope cuts. |
+| **Nov 16–17** · V1 sketch | Clickable screens: decision flow, skill cards, practice, How to play, How it's made. | Set the structure; asked for a UX rebuild, then a game look. | Design reference only. |
+| **Nov 17** · first prompts | Six prompts, the Tidewell world, and 26 captured test runs. | Redlined every prompt; adopted Tidewell; gave practice its own fields. | Reviewed the runs; prompts tested one at a time through subagents. |
+| **Nov 17–18** · prompt review | Revised judge and practice prompts. | Caught unfair judging and unwinnable practice. Set the rule: every prompt change shown word for word before use. | Each fix re-run before adoption. |
+| **Nov 18** · V2 live game | A live 15-decision game: scene split into two calls, meter limits in code, prefetching, the check-in prompt. | Approved 15 decision patterns; chose spend-and-restore meters; cut promise tracking. Played all 15. | Headless test with stubbed AI. A function named `top` froze real browsers; fixed and made a standing name check. |
+| **Nov 18** · tuning | 10 decisions in three chapters, pick-or-write, shorter scenes. | Cut 15 to 10: too much reading, too repetitive. | Headless play-through of all 10. |
+| **Nov 19–20** · V3, playtest 1 | One merged page, a Playwright smoke test, a change log from her notes, an audit of story against meters. | Wrote the notes; made the cast they/them; renamed "review" to "check-in"; signed off Level 2 content. | Smoke test 28/28; prompt changes reviewed word for word. |
+| **Nov 20** · evaluation | A before-and-after quick check (P8) and a trail of the player's own answers. | Put evaluation inside the game so it can't be skipped. Approved P8. | P8 reviewed before use. |
+| **Nov 20–21** · V4 refocus | 5 decisions with fading support, a help drawer, sentence frames, a worked example. A prompt batch held behind a switch. | Set "focus" as the theme; held the batch for review. | Not live until approved (done Nov 27). |
+| **Nov 27** · repo and models · Claude Code | The GitHub repo; smoke, unit and QA tests; a model right-sizing note. | Used her existing repo, made it public; approved the model split. | `npm test`; live calls on both models. |
+| **Nov 27** · playtest 2 | 29 notes turned into changes: six decisions, Northfield, a new intro, help panel, debrief and benchmark. | Required every note fixed before the freeze; picked the sixth decision and the benchmark. | Smoke test and screenshots of every screen. |
+| **Nov 27** · prompts A–C | Three batches of prompt changes, each shown current versus proposed. | Reviewed and approved each batch. | Approved before going live. |
+| **Nov 27** · look and feel | Three branding directions, then an "office desk" look in two palettes, as mockups. | Rejected the first three; chose the desk; asked for intentional fonts. | Screens at two widths; AA contrast on every color pair. |
+| **Nov 27** · playtest 3 and learning design | Completeness read fixed; separate plan and delivery checks; a 2-1-3 support fade; "Ready now" tied to written checks. | Set the 80% bar; chose 2-1-3 over 2-2-3; no labels like "overconfident". | Unit tests on the read, the verdict and the fade. |
+| **Nov 27** · How it's made and 1:1 sheet | A rewritten How it's made page with APA sources; a one-page 1:1 sheet with no game names. | Required APA and the Kirkpatrick Level 2 versus 3 statement; questions first on the sheet. | References checked against the syllabi; the smoke test fails on any game name or a second page. |
+| **Nov 27** · hosting | A Cloudflare Worker relay: origin check, a 125-call daily cap, the key kept as a secret. | Created the API key ($10, no auto-reload) and entered it herself. | End-to-end check on GitHub Pages. |
+| **Nov 27** · final playtest | Reproduced the decision 1 failure: replies hit a 4,096-token cap; raised it to 8,192. | Found the failure; raised that accessibility hadn't been tested. | A live run to decision 1. |
+| **Nov 27** · run-log review | Meter fixes: no double charges, boss moves both ways, business starts at 6; the narrator sees only the player's own plan; narrator to Sonnet. | Approved the boss and multi-step prompt rules word for word. | Unit tests for each rule. |
+| **Nov 27** · V4.10 | A checklist instead of the rating; frames in D4–5; "Last time" and "You fixed it"; a three-card check-in; the benchmark after the story. | Chose the checklist; frames in 4–5 with D6 free; the check-in order. | Unit 71, smoke, QA 23; one live game, 25 calls, no errors. |
+| **Nov 27** · prompt-wide review | Unused outputs cut, rules matched across prompts (6,205 → 5,804 words). | Approved every edit word for word. | Each prompt run once, old and new, through subagents. |
+| **Nov 27** · release | An accessibility audit and 3 fixes; docs, diagrams and screenshots updated; the tag. | Called the release. | All tests passing at the tag. |
+| **Nov 30** · documentation | A prompt library (raw prompts, world seed, decisions, patterns), the proposal handoff, a plan for the proper build. | Asked for raw files without commentary; set her scaling model (4 levels, generic patterns, world seeds). | Prompt files checked against the game word for word. |
+
+## Open checks
+1. "V1 = sketch, V2 = first live game" is inferred from the Nov 19 change log.
 2. Nothing is on record for Nov 22–26.
-3. The model behind the artifact's built-in AI is not recorded.
-
-| Dates and version | What AI produced | What Giselle decided or changed | How it was checked |
-|---|---|---|---|
-| Nov 16, planning | A Project Kit tracker: phases, on-pace times, reading tiers, a rubric map. A first APA reference list. | Set the hours from her calendar, the checkbox format, the reading tiers and a close-out at the end of each session. | Citations checked against the uploaded PDFs; anything not confirmed went on a to-verify list. |
-| Nov 16, concept | Proposed skill clusters, meters and levels. Compiled practitioner sources: SBI, GROW, Leadership Pipeline, Katz, Competing Values Framework. | Set one outcome: articulating tradeoffs. Turned down labeling the player's leadership style and win/lose scoring. Made meters depend on context. Kept options as approaches to discuss. Added a seventh skill, Systems and leverage, from her own leadership notes. Named a designer review step before release. | A good-cop/bad-cop review of the design, which led to scoping cuts. Sources labeled as practitioner frameworks, separate from research. |
-| Nov 16–17, V1 sketch | Clickable sketch screens: decision flow, skill cards, practice launcher, How to play, How it's made. | Set the structure. Asked for a UX rebuild, then a game-style look. | Design reference only. Not clicked through at first. |
-| Nov 17, prompts and captured runs | Six prompts: planner, decision writer, judge, narrator, practice judge, round debrief. The Tidewell world. Decisions 1, 7 and 12 generated, judged and narrated twice; one full practice round (runs 1–26). | Redlined every prompt. Adopted Tidewell. Decided practice uses each sub-skill's own fields, because the tradeoff frame pulled feedback away from the skill being practiced (runs 20–24). | Reviewed the captured runs. Prompts tested in isolation through subagents to catch drift in field names. |
-| Nov 17–18, prompt review | Revised judge and practice prompts. | Caught the judge marking players down for questions they hadn't been asked, holding written plans to a higher bar than picked options, and building practice scenarios that couldn't be won. Set the standing rule: every prompt and every prompt change is shown to her word for word before it goes live. Set name exclusions for generated casts. | Each fix re-run before it was adopted. |
-| Nov 18, V2 live game | A live practice round and a live 15-decision game in the canvas: the scenario builder split into two calls (P2a, P2b) to cut wait times, meter limits in code, the next decision prefetched, a story intro, a readiness review prompt (P7). | Approved all 15 Tidewell decision patterns. Chose spend and restore, so no player can keep every meter high. Removed promise tracking, because promises fell due between scenes, where the player couldn't act. Played all 15 decisions live. | Headless play-through with stubbed AI replies. A function named `top` froze the game in real browsers while passing the headless test. Found in live play and fixed, then added as a standing name check. |
-| Nov 18 late, tuning | Changes from Giselle's first live run: 10 decisions in chapters of 3, 3 and 4; pick-or-write in chapter 2; shorter scenes; meter fixes. | Cut 15 decisions to 10, because 15 was too much reading and mostly repeated itself. Made the middle chapter mix-and-match, so players control how fast the support fades. | Headless play-through of all 10 decisions with stubs. |
-| Nov 19–20, V3 full app and playtest 1 | Merged the game, practice round and pages into one page. Built a Playwright smoke test. Turned her playtest notes into a change log (sections A–F). Audited the judge and narrator against her run log and found places where the story and the meters disagreed. | Wrote the playtest notes. Renamed characters and made all five they/them. Renamed "Readiness review" to "Readiness check-in" as more honest. Approved the prompt batch. Signed off the Level 2 content for four skills; the rest was tagged "Needs review". | Smoke test 28/28. Every prompt change reviewed word for word before going live. |
-| Nov 20, evaluation | A before-and-after quick check scored by a new prompt (P8), and a trade-off trail showing only answers the player wrote. | Decided evaluation lives inside the game, because evidence of learning was the proposal's weakest part, and a check built into the flow can't be skipped. Approved P8. | P8 reviewed before going live. Her spot-check of P8 against her own marks stayed open. |
-| Nov 20–21, V4 refocus | Cut to 5 decisions with fading support, a help drawer, sentence frames and a worked example from a different workplace. Practice and skills pages removed from the player path. A prompt batch drafted and held behind an approval switch. | Set "focus" as the theme from playtest 1. Held the prompt batch for review instead of letting it run. | Not live until approved. Approved and applied Nov 27 in Claude Code. |
-
-## Nov 27: Claude Code (Claude Opus 5.5), one session
-
-| Area | What Claude Code produced | What Giselle decided or changed | How it was checked |
-|---|---|---|---|
-| Repo and tests | GitHub repo layout. A smoke test with canned AI replies, then unit and QA suites. | Used the existing repo and made it public for GitHub Pages. | `npm test`: unit 57, smoke at 1280 and 375 px, QA 23. |
-| Models | A right-sizing note: Sonnet 5.5 for the scene, options, judge and check-in; Haiku 5.5 for the narrator and quick check. Thinking off. About $0.45 a game. | Approved the split. | Live calls through the relay on both tiers. |
-| Playtest 2 (Giselle) | Turned 29 notes into changes: six decisions, Northfield in place of Brightwell, a six-screen intro, a help panel instead of the drawer, a new debrief and check-in, a same-scenario benchmark. | Required every note to be addressed before the freeze. Picked the sixth decision (the old "Fuzzy handoff"), the benchmark scenario and the layout. | Smoke and screenshots of every screen. |
-| Confidence | First proposed dropping it. Then rebuilt it as "how complete is your answer", compared in code with the judge's checks. | Explained the goal (confidence against ability) and chose the rebuild. Asked to avoid labels like "overconfident". | Unit tests on the comparison, including the playtest-3 data that had wrongly read "matched". |
-| Prompts | Three batches of word-for-word prompt changes (A, B, C), each shown as current versus proposed before use. | Reviewed and approved each batch. Asked for a prompt-wide consistency review after the freeze. | Approved before going live. Live runs are logged in the run log. |
-| Look and feel | Three branding directions, then an "office desk" direction in two palettes, as mockups before any build. Then a single type system. | Rejected the first three. Chose the desk with the original colors and asked for intentional font use. | Screens at two widths; WCAG AA contrast on every color pair. |
-| Playtest 3 (Giselle) | Fixes for the completeness read, meters not moving, missing advice, missing "another way", and continuity. The skill guide got two worked examples and a way back to the game. | Wrote the notes and approved the prompt fixes. | Unit, smoke and QA tests. Run log review in the final playtest. |
-| Learning design | Split the judge's single "skill check" into separate plan and delivery checks. Moved to a 2-1-3 support fade. "Ready now" now needs written checks as well as meters. | Set the threshold at 80%. Chose 2-1-3 over 2-2-3. | Unit tests on the verdict and the fade. |
-| How it's made | A full rewrite: sections as learner questions, a limits section, APA references checked against the PDFs and both syllabi. | Required APA throughout, sources from the course readings, and the Kirkpatrick Level 2 versus Level 3 statement. Cut the in-page diagrams. | Each reference checked against a syllabus or the PDF. What's left to check is in `citations-to-verify.md`. |
-| 1:1 sheet | A printable sheet: three questions for your manager, how your manager can support you (Kirkpatrick Level 3), and reminders built by code from your checks, with no game details. | Asked for it, for no story or character details, for the questions first, and for one page. | Smoke test fails on any game name or a second printed page. |
-| Hosting | A Cloudflare Worker relay: origin check, a 125-calls-a-day cap, model choice, the key kept as a secret, and the workspace header. Fixed the browser preflight bug that showed as "Failed to fetch". | Created the API key (prepaid $10, no auto-reload) and the Cloudflare account. Entered the key herself; it never passed through chat or code. | End-to-end check on GitHub Pages: first scene in 10 seconds, no errors. |
-
-## Final playtest
-| Finding | Fix | How it was checked |
-|---|---|---|
-| Decision 1 failed twice with "came back unreadable" (Giselle). | Claude Code reproduced it on the hosted page: the decision builder's reply (about 4K tokens) hit the Worker's 4096-token cap. Raised the cap to 8192. | A live run to the decision 1 choices on GitHub Pages: reply complete, no retry. |
-| No accessibility testing yet (Giselle). | Logged for after the freeze. | — |
-| Run-log review (Claude Code): business charged twice for one gap; boss never moved; the narrator told a story the player didn't write and misquoted them. | Code: since-last can't charge two in a row or a meter that just fell; the narrator sees no option stories for written plans; business starts at 6; P4 to Sonnet. Prompt (approved word for word): multi-step plans can move two meters; boss rises when told early, falls when left waiting. | Unit tests for each rule; one live game. |
-| Playtest notes (Giselle): long; the debrief drags; the game wants detail but doesn't say how much; show that feedback is being used. | V4.10: a checklist replaces the five-word rating; a length hint; frames in D4–5 (D6 free, Giselle's call); a "last time" note and "you fixed it"; check-in cut to Your read, Noor's read, What happened next, The game is over; the benchmark and the 1:1 sheet after the story; the player's own words on the sheet. | Unit 70, smoke, QA 23; one live game. |
-
-## V4.10 live run (Claude Code, Nov 27)
-One full game on GitHub Pages with live AI, answers written by Claude Code to each scene. 25 calls, no retries, no errors; about 7.5 minutes of machine time (the decision builder takes 30–41 seconds per decision). Verdict: Ready now. Checklist read: 17 of 19 parts matched.
-- **Worked:** the checklist, frames (blanks block commit), the "Last time" note, "You fixed it", no frames in D6, since-last no longer doubling up, boss moving both ways, the narrator telling the player's own plan, the check-in in three cards, the benchmark after the story, and names swapped on the 1:1 sheet.
-- **Fixed after the run:** "You fixed it" repeated for a part already fixed earlier.
-- **Open (prompt, needs review):** on Sonnet, the narrator skips "Another way:" on about half its plan and tradeoff lines. In D4–6 it points to "the written option", which the player never saw. Twice the boss line described Teo instead of Noor. "Lane" still shows up in AI text.
-
-## Prompt review (Nov 27)
-All six prompts were reviewed as one unit (6,205 → 5,804 words). The review cut outputs nothing reads anymore (P7 spend, watching, grow and add; P2B protected_and_paid; P2A send.prompt). It made wellbeing code-only in P2B and P3, dropped the "up to 3" meter move, matched P2B's boss rule and event names to P3, moved repeated rules into SHARED, and moved P7's citation note into a code comment. Giselle approved every edit word for word. Checked by running each prompt, old and new, once through Claude Code subagents (Sonnet; Haiku for P8). All replies were valid JSON; P2B kept to its meter rules; P7's output was about half as long.
-
-## Release (Nov 27)
-| Area | What Claude Code produced | What Giselle decided or changed | How it was checked |
-|---|---|---|---|
-| Accessibility | A headless audit (`tests/a11y.js`) covering contrast, labels, headings, focus rings, reflow at 320 and 640 px, live regions and reduced motion, plus a reading-level estimate of AI text (grade 4–9). Fixed a low-contrast tag, the missing h1 on the 1:1 sheet, and reduced motion. | Raised that no accessibility testing had been done; asked for it before release. | Audit: no findings. A screen reader pass and testers with disabilities are still open. |
-| Docs and diagrams | How it's made (models, cost, frames), diagrams, README, CLAUDE.md and close-out updated to V4.10; demo screenshots regenerated. | Asked that everything depending on the changes be updated. | Diagrams rendered and checked; full test suite. |
-| Release | Tag `v1.0-class-submission`. | Called the release. | `npm test` green at the tag. |
+3. The model behind the claude.ai artifact's built-in AI isn't recorded.
