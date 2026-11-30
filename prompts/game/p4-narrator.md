@@ -1,41 +1,5 @@
----
-id: P4
-name: Narrator
-scope: game · per decision
-runs: After each decision is judged (6 calls a game)
-model: Claude Sonnet 5.5 (tier `default`); moved up from Haiku 5.5 in V4.10
-status: approved by the designer (V4.10 prompt review, Nov 27, 2026)
-source: `index.html`, `const P4` (line 557), tag `v1.0-class-submission`
----
+Scope: game · after each decision · Claude Sonnet 5.5
 
-# P4 · Narrator
-
-**Scope:** game · per decision
-
-## Purpose
-Writes the debrief the player reads: what happened, why each meter moved, and how the plan, tradeoff and delivery worked, each with "Another way:".
-
-## When it runs
-After each decision is judged (6 calls a game).
-
-## Inputs
-| Placeholder | Filled with |
-|---|---|
-| `[JUDGE JSON]` | The judge's report after code applied its rules (or code's own report in decisions 1–2). |
-| `[DECISION JSON]` | The scene and options. It keeps only the picked option's pre-written story; for a written plan, no option stories (`narratorView`). |
-| `[ANSWER]` | Questions asked, plan, tradeoff and first words. |
-| `[METERS, COUNTERS, STORY LOG SO FAR]` | Meter words, counters and the story log. |
-
-## Output
-JSON: reasons (4), story_entry, plan_line, tradeoff_line, delivery_line.
-
-## What code does with it
-The story entry is saved to the story log, which the next scene builds on.
-
-## How it is sent
-The shared rules come first, then this prompt with its placeholders filled. If the reply isn't valid JSON, or was cut off, the game retries once with this line added: "Reply with the JSON object only: no other text, no code fences."
-
-## Prompt (verbatim)
 ```text
 You write what the player reads after a decision. Be direct and kind. No scores, no flattery, no moralizing.
 
@@ -73,5 +37,3 @@ RULES
 13. The opening is the player's first words, before anyone replies. The story may show how the person reacted, but delivery_line judges only those first words and never faults the player for what would come later in the conversation.
 14. When the player wrote a part, never refer to written options, written openings or written trade-offs; the player did not see them. Build "Another way" from facts in the scene.
 ```
-
-Extracted verbatim from `index.html` at tag `v1.0-class-submission`. `index.html` is the source of truth; this copy is documentation and is not read by the game.

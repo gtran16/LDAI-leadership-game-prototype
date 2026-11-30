@@ -1,49 +1,5 @@
----
-id: P3
-name: Judge
-scope: game · per decision (decisions 3–6)
-runs: After the player commits a written answer (4 calls a game)
-model: Claude Sonnet 5.5 (tier `default`)
-status: approved by the designer (V4.10 prompt review, Nov 27, 2026)
-source: `index.html`, `const P3` (line 509), tag `v1.0-class-submission`
----
+Scope: game · after each written decision (3–6) · Claude Sonnet 5.5
 
-# P3 · Judge
-
-**Scope:** game · per decision (decisions 3–6)
-
-## Purpose
-Reads the player's answer and reports what it names: five checks (protects, cost, who pays, plan, delivery), the hidden fact, events, and proposed meter moves with reasons. It reports; it does not score.
-
-## When it runs
-After the player commits a written answer (4 calls a game).
-
-## Inputs
-| Placeholder | Filled with |
-|---|---|
-| `[TASK]` | "Decide what to do, name the trade-off, and write (or pick) the first words to {person}." |
-| `[PLAN CHECK]` | The fixed plan check. See [`context/checks-and-fixed-text.md`](../context/checks-and-fixed-text.md). |
-| `[DELIVERY CHECK]` | The fixed delivery check (same file). |
-| `[DECISION JSON]` | The scene and options. In decisions 4–6 it adds a note that the player never saw the options. |
-| `[OPTION]` | The picked plan option, or "open text only". |
-| `[QUESTIONS ASKED]` | The two questions the player asked, with the answers. |
-| `[METERS AND COUNTERS]` | Meter words plus event counters so far. |
-| `[BAND]` | The band, and which parts were picked rather than written. |
-| `[PLAN]` | The player's plan (or the picked option). |
-| `[TRADEOFF]` | The player's tradeoff. |
-| `[OPENING]` | The player's first words. |
-| `[ADVICE]` | Any advice the player opened, or "none". |
-
-## Output
-JSON: checks, tradeoff_gap, hidden_fact, events, unknowns, style, missing_from_task, shifts, you_take_on_work, you_step_away, plan_opening_match.
-
-## What code does with it
-Code caps each move at ±2, uses the option's moves if the judge moves nothing (`zeroGuard`), sets wellbeing (`wellbeingRule`), and compares the checks with the player's checklist ticks. The player's ticks are not sent to the judge.
-
-## How it is sent
-The shared rules come first, then this prompt with its placeholders filled. If the reply isn't valid JSON, or was cut off, the game retries once with this line added: "Reply with the JSON object only: no other text, no code fences."
-
-## Prompt (verbatim)
 ```text
 You read one answer from a player and report what it did. You do not score, grade or coach. Code turns your report into game effects, so be exact and quote the player's words.
 
@@ -93,5 +49,3 @@ RULES
 5. JSON only. Use exactly these keys: checks {protects, cost, who_pays, plan_check, delivery_check} each with status, evidence, note; tradeoff_gap {gap, note}; hidden_fact {status, evidence}; events [{event, evidence}]; unknowns []; style; missing_from_task []; shifts {team, boss, business, wellbeing} each with delta and reason; you_take_on_work; you_step_away; plan_opening_match {match, note}.
 6. The opening is the player's first words only, before anyone replies. Judge whether these words say what was decided, what it means for this person, and ask or check in. Never mark something missing because it would come later in the conversation, such as a follow-up question or an agreement.
 ```
-
-Extracted verbatim from `index.html` at tag `v1.0-class-submission`. `index.html` is the source of truth; this copy is documentation and is not read by the game.

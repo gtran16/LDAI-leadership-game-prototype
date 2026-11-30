@@ -1,42 +1,5 @@
----
-id: P2B
-name: Decision builder
-scope: game · per decision
-runs: Right after the scenario builder, before each decision (6 calls a game); the slowest call, about 30–40 seconds
-model: Claude Sonnet 5.5 (tier `default`)
-status: approved by the designer (V4.10 prompt review, Nov 27, 2026)
-source: `index.html`, `const P2B` (line 453), tag `v1.0-class-submission`
----
+Scope: game · before each decision · Claude Sonnet 5.5
 
-# P2B · Decision builder
-
-**Scope:** game · per decision
-
-## Purpose
-Writes the player's options for the scene: what each does, its meter moves and reasons, its visible tradeoff, two first-line openings (one strong, one common pitfall), and a trusted manager's advice. In decisions 4–6 the options are hidden and serve only as the judge's yardstick.
-
-## When it runs
-Right after the scenario builder, before each decision (6 calls a game); the slowest call, about 30–40 seconds.
-
-## Inputs
-| Placeholder | Filled with |
-|---|---|
-| `[WORLD SEED]` | The world: company, team, player, cast, pressures and what each audience watches. See [`context/world-seed.md`](../context/world-seed.md). |
-| `[PLAN ENTRY]` | This decision's plan entry plus its band (`options`, `mix` or `text`). See [`context/decision-plan.md`](../context/decision-plan.md). |
-| `[STORY SO FAR]` | The premise, every story entry so far, and anything carried forward from earlier options. |
-| `[SCENE JSON]` | The scenario builder's reply for this decision. |
-| `[OUTCOME NOTES]` | The pattern notes for this decision's pattern. See [`context/pattern-notes.md`](../context/pattern-notes.md). |
-
-## Output
-JSON: options [...] and peer_advice.
-
-## What code does with it
-In decisions 1–2 the player picks everything, so code judges from the picked option's moves and opening (no P3 call). Wellbeing comes from `you_take_on_work`, set by code.
-
-## How it is sent
-The shared rules come first, then this prompt with its placeholders filled. If the reply isn't valid JSON, or was cut off, the game retries once with this line added: "Reply with the JSON object only: no other text, no code fences."
-
-## Prompt (verbatim)
 ```text
 You are the decision builder for a leadership decision game. The scenario builder has written the scene below. You write the player's options for it: what each one does, what it protects and costs, and how it plays out. A learning designer reviews samples before players see them. The player is a new manager. Write in plain, specific workplace language. Keep everything realistic, not dramatic.
 
@@ -94,5 +57,3 @@ RULES
 OUTPUT
 JSON only, with these keys: options [{slot, text, delta, reasons, counters, outcome, story, carries, tradeoff {protects, costs, who_pays}, opening_to, openings [{text, verdict, why, pitfall_shift, note}], you_take_on_work}], peer_advice {plan {question, start}, tradeoff {question, start}, opening {question, start}}. Use exactly these keys for delta and reasons: team, boss, business, wellbeing.
 ```
-
-Extracted verbatim from `index.html` at tag `v1.0-class-submission`. `index.html` is the source of truth; this copy is documentation and is not read by the game.

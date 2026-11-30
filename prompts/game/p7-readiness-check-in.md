@@ -1,50 +1,5 @@
----
-id: P7
-name: Readiness check-in
-scope: game · end of level
-runs: Once, after decision 6 and the player's own read (1 call a game)
-model: Claude Sonnet 5.5 (tier `default`)
-status: approved by the designer (V4.10 prompt review, Nov 27, 2026)
-source: `index.html`, `const P7` (line 626), tag `v1.0-class-submission`
----
+Scope: game · end of level · Claude Sonnet 5.5
 
-# P7 · Readiness check-in
-
-**Scope:** game · end of level
-
-## Purpose
-Writes Noor's read in the boss's voice (what worked, what to work on, a habit to keep, the player's call against the verdict) and a short "what happened next" story. The verdict is set by code and passed in; the AI cannot change it.
-
-## When it runs
-Once, after decision 6 and the player's own read (1 call a game).
-
-## Inputs
-| Placeholder | Filled with |
-|---|---|
-| `[LEVEL]` | "2" |
-| `[CURRENT ROLE]` | "new manager" |
-| `[NEXT ROLE]` | "manager of managers" |
-| `[BOSS NAME AND ROLE from the world seed]` | "Noor, Director of Customer Experience" |
-| `[WORLD SEED, including what each audience watched]` | The world. See [`context/world-seed.md`](../context/world-seed.md). |
-| `[NEXT LEVEL ASKS]` | Fixed text. See [`context/checks-and-fixed-text.md`](../context/checks-and-fixed-text.md). |
-| `[STORY LOG]` | The premise and all six story entries. |
-| `[METER HISTORY]` | Meter words after each decision. |
-| `[DECISION SUMMARIES]` | Per decision: the checks, the hidden fact, events, which parts the player ticked, and the player's own words. |
-| `[SELF 1]` | Your read: "What went best?" |
-| `[SELF 2]` | Your read: "What was hard?" |
-| `[SELF VERDICT]` | The player's own readiness call. |
-| `[VERDICT: ready | support | keep_building]` | The verdict from code (`verdictOf`): meters out of the red, and at least 80% of written checks named for "Ready now". |
-
-## Output
-JSON: note_header, worked, work_on, keep, calibration, story.
-
-## What code does with it
-The "One thing you'll do differently" answer goes to the 1:1 sheet, not to this prompt.
-
-## How it is sent
-The shared rules come first, then this prompt with its placeholders filled. If the reply isn't valid JSON, or was cut off, the game retries once with this line added: "Reply with the JSON object only: no other text, no code fences."
-
-## Prompt (verbatim)
 ```text
 You are writing the end-of-level readiness check-in for a leadership decision game. The player has just finished level [LEVEL] as a [CURRENT ROLE]. The check-in answers one question: are they ready to step into the next role, [NEXT ROLE]? Write in the voice of the player's boss, [BOSS NAME AND ROLE from the world seed], speaking to the player as "you": direct, warm, specific. This is one written report, not a chat. A learning designer reviews sample runs before players see this.
 
@@ -91,5 +46,3 @@ RULES
 8. Do not name leadership skills such as prioritization or delegation. Talk about the plan, the tradeoff and the delivery.
 9. JSON only: {"note_header": "...", "worked": "...", "work_on": "...", "keep": "...", "calibration": "...", "story": "..."}. The transparency note goes in note_header.
 ```
-
-Extracted verbatim from `index.html` at tag `v1.0-class-submission`. `index.html` is the source of truth; this copy is documentation and is not read by the game.

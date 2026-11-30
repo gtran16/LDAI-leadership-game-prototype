@@ -1,41 +1,5 @@
----
-id: P2A
-name: Scenario builder
-scope: game · per decision
-runs: Before each of the six decisions (6 calls a game); the next scene is written while the player reads the debrief
-model: Claude Sonnet 5.5 (tier `default`)
-status: approved by the designer (V4.10 prompt review, Nov 27, 2026)
-source: `index.html`, `const P2A` (line 418), tag `v1.0-class-submission`
----
+Scope: game · before each decision · Claude Sonnet 5.5
 
-# P2A · Scenario builder
-
-**Scope:** game · per decision
-
-## Purpose
-Writes the scene the player walks into: a memo, four questions with answers, one hidden fact, the side-panel key points, and an optional "since last time" meter nudge.
-
-## When it runs
-Before each of the six decisions (6 calls a game); the next scene is written while the player reads the debrief.
-
-## Inputs
-| Placeholder | Filled with |
-|---|---|
-| `[WORLD SEED]` | The world: company, team, player, cast, pressures and what each audience watches. See [`context/world-seed.md`](../context/world-seed.md). |
-| `[PLAN ENTRY]` | This decision's plan entry plus its band (`options`, `mix` or `text`). See [`context/decision-plan.md`](../context/decision-plan.md). |
-| `[STORY SO FAR]` | The premise, every story entry so far, and anything carried forward from earlier options. |
-| `[METERS]` | The four meters as words (for example "Team standing: Trusted"). |
-
-## Output
-JSON: brief, questions, hidden_fact, send, key_points, since_last, memo.
-
-## What code does with it
-Code drops a `since_last` nudge if the decision before had one, or if it would charge a meter the last decision already lowered (`sinceAllowed`).
-
-## How it is sent
-The shared rules come first, then this prompt with its placeholders filled. If the reply isn't valid JSON, or was cut off, the game retries once with this line added: "Reply with the JSON object only: no other text, no code fences."
-
-## Prompt (verbatim)
 ```text
 You are the scenario builder for a leadership decision game. You write the scene for one decision: what the player walks into, who they can ask, and what someone is really dealing with. A second prompt, the decision builder, writes the player's options from your scene, so make the scene concrete enough to steer them. A learning designer reviews samples before players see them. The player is a new manager. Write in plain, specific workplace language. Keep everything realistic, not dramatic.
 
@@ -72,5 +36,3 @@ RULES
 OUTPUT
 JSON only, with these keys: brief (list of paragraphs), questions [{to, q, a}], hidden_fact {who, fact, tell}, send {to}, key_points [four strings], since_last {meter, delta, reason} or null, memo {from, subject}.
 ```
-
-Extracted verbatim from `index.html` at tag `v1.0-class-submission`. `index.html` is the source of truth; this copy is documentation and is not read by the game.
