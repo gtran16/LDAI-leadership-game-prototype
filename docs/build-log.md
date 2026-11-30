@@ -3,13 +3,11 @@
 How The Leadership Game was built: what AI produced, what Giselle decided, and how it was checked. Raw material for the proposal's AI-use section, not submission text.
 
 ## Release summary
-- **Released:** Nov 27, 2026, tag `v1.0-class-submission` (V4.10). Play at https://gtran16.github.io/LDAI-leadership-game-prototype/
-- **The game:** six decisions with a 2-1-3 support fade, a self-check checklist, a readiness check-in, a benchmark before and after, and a 1:1 sheet for the player's manager.
-- **AI in the game:** 7 prompts, about 25 calls a game, about $0.55 a game. Claude Sonnet 5.5 runs five steps and Claude Haiku 5.5 runs the quick check.
-- **AI in the build:** Claude (Opus 5.5 and Sonnet 5.5) in claude.ai, Nov 16–21; Claude Code (Opus 5.5), Nov 27–30.
-- **Human in the loop:** Giselle approved every prompt and every piece of new player-facing text word for word before it went live (her rule since Nov 17–18).
-- **Checks at release:** 71 unit tests, a full game at two screen widths, 23 QA tests and an accessibility audit, all passing; one live game; 4 rounds of playtests.
-- **Still open:** a screen reader pass, testers with disabilities, two unverified citations (Covey, Reinertsen), and Giselle's spot-check of P8 marks.
+- **Release:** `v1.0-class-submission`. Play at https://gtran16.github.io/LDAI-leadership-game-prototype/
+- **The game:** six decisions with fading support, a self-check checklist, a readiness check-in, a benchmark before and after, and a 1:1 sheet for the player's manager.
+- **AI in the game:** 7 prompts on Claude Sonnet 5.5 and Haiku 5.5, about $0.55 a game.
+- **AI in the build:** Claude in claude.ai, then Claude Code.
+- **Human in the loop:** Giselle approved every prompt and all new player-facing text word for word before it went live.
 
 ## Build log by date
 
